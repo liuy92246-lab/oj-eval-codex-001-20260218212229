@@ -1,0 +1,14 @@
+# Build system files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Build outputs
+code
+
+# Misc
+compile_commands.json
+install_manifest.txt
+.DS_Store
+
