@@ -35,8 +35,7 @@ from datetime import datetime
 class ACMOJClient:
     def __init__(self, access_token: str):
         api_base_from_env = os.environ.get("OJ_API_ENDPOINT", "").strip()
-        if api_base_from_env.startswith("http://localhost") or api_base_from_env.startswith("http://127.0.0.1") or api_base_from_env.startswith("https://localhost") or api_base_from_env.startswith("https://127.0.0.1"):
-            api_base_from_env = ""
+        # Respect explicit environment override, including localhost endpoints for sandboxed environments
         self.api_base = (api_base_from_env or "https://acm.sjtu.edu.cn/OnlineJudge/api/v1").rstrip("/")
         self.headers = {
             "Authorization": f"Bearer {access_token}",
